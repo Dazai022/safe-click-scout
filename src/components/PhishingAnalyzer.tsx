@@ -17,7 +17,8 @@ interface AnalysisResult {
 }
 
 export const PhishingAnalyzer = () => {
-  const [input, setInput] = useState("");
+  const [urlInput, setUrlInput] = useState("");
+  const [emailInput, setEmailInput] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [activeTab, setActiveTab] = useState("url");
@@ -70,7 +71,8 @@ export const PhishingAnalyzer = () => {
   };
 
   const handleAnalyze = () => {
-    if (!input.trim()) {
+    const currentInput = activeTab === "url" ? urlInput : emailInput;
+    if (!currentInput.trim()) {
       toast.error("Please enter a URL or email content to analyze");
       return;
     }
@@ -79,7 +81,7 @@ export const PhishingAnalyzer = () => {
     
     // Simulate analysis delay
     setTimeout(() => {
-      const result = analyzeInput(input, activeTab as "url" | "email");
+      const result = analyzeInput(currentInput, activeTab as "url" | "email");
       setResult(result);
       setIsAnalyzing(false);
       
@@ -144,16 +146,16 @@ export const PhishingAnalyzer = () => {
                 <TabsContent value="url" className="mt-4">
                   <Textarea
                     placeholder="Enter URL to analyze (e.g., https://example.com/login)"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
+                    value={urlInput}
+                    onChange={(e) => setUrlInput(e.target.value)}
                     className="min-h-[100px]"
                   />
                 </TabsContent>
                 <TabsContent value="email" className="mt-4">
                   <Textarea
                     placeholder="Paste email content here..."
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
+                    value={emailInput}
+                    onChange={(e) => setEmailInput(e.target.value)}
                     className="min-h-[200px]"
                   />
                 </TabsContent>
