@@ -1,5 +1,6 @@
-import { Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Shield } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const Hero = ({ onGetStarted }: { onGetStarted: () => void }) => {
   return (
@@ -33,13 +34,15 @@ export const Hero = ({ onGetStarted }: { onGetStarted: () => void }) => {
             >
               Start Scanning
             </Button>
-            <Button 
-              size="lg" 
-              variant="outline"
-              className="border-primary/20 hover:bg-primary/5"
-            >
-              Learn More
-            </Button>
+            <Link to="/learn-more">
+              <Button 
+                size="lg" 
+                variant="outline"
+                className="border-primary/20 hover:bg-primary/5"
+              >
+                Learn More
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
